@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-size: clamp(16px, 1.2vw, 3rem);
+    font-family: sans-serif;
+}
+
+.container {
+    padding: 16px;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+dialog:modal {
+    margin: auto;
+}
+
+dialog {
+    padding: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+dialog > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    fill: red;
+    color: #fff;
+}
+
+.close-btn:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+dialog > form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+dialog > form input {
+    width: 100%;
+    padding: 4px;
+}
+
+dialog > form div:last-of-type {
+    display: flex;
+    gap: 8px;
+}
+
+.cancel-btn {
+    color: #fff;
+    background-color: red;
+    padding: 0 16px;
+}
+
+.cancel-btn:hover {
+    cursor: pointer;
+}
+
+.submit-book-btn {
+    background-color: #41aa41;
+    outline: none;
+    color: #fff;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.submit-book-btn:hover {
+    cursor: pointer;
+}
+
+.require {
+    color: red;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.new-book-btn {
+    padding: 4px 24px;
+    color: #fff;
+    background-color: #41aa41;
+    transition: transform 300ms ease-in;
+}
+
+.new-book-btn:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+.books-collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 150px);
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.card {
+    background-color: blueviolet;
+    height: 200px;
+    position: relative;
+    padding: 4px;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.title, .author {
+    color: #fff;
+    padding: 4px;
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.author {
+    color: #000;
+}
+
+.read-btn {
+    outline: none;
+    border: none;
+    background-color: #41aa41;
+    width: 100%;
+    color: #fff;
+    font-weight: 700;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: clamp(16px, 1vw, 3rem);
+}
+
+.actions {
+    display: flex;
+    background-color: #fff;
+}
+.read-btn:hover, .delete-btn:hover {
+    cursor: pointer;
+}
+
+.delete-btn {
+    color: #fff;
+    fill: #fff;
+    background-color: red;
+    flex-basis: 42px;
+}
