@@ -33,6 +33,7 @@ function displayBooks() {
 
     bookCollection.forEach((book) => {
         const bookClone = document.importNode(bookTemplate.content, true);
+        bookClone.querySelector(".card").dataset.id = book.id;
         bookClone.querySelector(".pages").textContent = `${book.pages} pages`
         bookClone.querySelector(".title").textContent = book.title;
         bookClone.querySelector(".author").textContent = book.author;
