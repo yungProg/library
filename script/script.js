@@ -6,15 +6,17 @@ const cancelBtn = document.querySelector(".cancel-btn");
 const submitBtn = document.querySelector(".submit-book-btn");
 const form = document.querySelector("dialog > form");
 
-function Book(title, author, pages, read) {
-    if (!new.target){
-        throw Error("Use 'new' operator to construct new object")
+class Book {
+    constructor(title, author, pages, read) {
+        if (!new.target) {
+            throw Error("Use 'new' operator to construct new object");
+        }
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID();
     }
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.id = crypto.randomUUID()
 }
 
 function addBookToCollection(title, author, pages, read = "Not read") {
