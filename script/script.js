@@ -5,6 +5,9 @@ const closeBtn = document.querySelector(".close-btn");
 const cancelBtn = document.querySelector(".cancel-btn");
 const submitBtn = document.querySelector(".submit-book-btn");
 const form = document.querySelector("dialog > form");
+let title = document.getElementById("title");
+let author = document.getElementById("author");
+let pages = document.getElementById("pages");
 
 function Book(title, author, pages, read) {
     if (!new.target){
@@ -20,6 +23,7 @@ function Book(title, author, pages, read) {
 function addBookToCollection(title, author, pages, read = "Not read") {
     let book = new Book(title, author, pages, read);
     bookCollection.push(book);
+    alert(`${title} has been added to your library`)
 }
 
 function clearCurrentDisplay() {
@@ -61,16 +65,40 @@ function toggleRead(id) {
     displayBooks();
 }
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let title = document.getElementById("title").value;
-    let author = document.getElementById("author").value;
-    let pages = document.getElementById("pages").value;
-    addBookToCollection(title, author, pages);
+submitBtn.addEventListener("click", (e) => {
+    // e.preventDefault();
+    let title = document.getElementById("title");
+    let author = document.getElementById("author");
+    let pages = document.getElementById("pages");
+    if (title.validity.valueMissing) {
+        title.setCustomValidity("Enter book's title!");
+        return
+    } else if (author.validity.valueMissing) {
+        author.setCustomValidity("Let us know the author of this book")
+        return
+    } else if (pages.validity.valueMissing) {
+        pages.setCustomValidity("How many pages does this book contain?")
+        return
+    }
+    addBookToCollection(title.value, author.value, pages.value);
     clearCurrentDisplay();
     displayBooks();
     form.reset();
+    // dialog.close();
 })
+
+function errorHandler(target, message) {
+    if(target.validity.valueMissing) {
+        target.setCustomValidity(message);
+    }else {
+        target.setCustomValidity("");
+    }
+}
+
+title.addEventListener("input", () => errorHandler(title, "Enter book's title!"))
+author.addEventListener("input", () => errorHandler(author, "Let us know the author of this book"))
+pages.addEventListener("input", () => errorHandler(pages, "How many pages does this book contain?"))
+
 
 newBookBtn.addEventListener("click", () => {
     dialog.showModal()
